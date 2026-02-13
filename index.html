@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SomCrico SEO - Grow your YT channel</title>
+    
+    <script src="https://pl28422778.effectivegatecpm.com/ac/19/5a/ac195afb1aa7483f5417baea4db24535.js"></script>
+
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #000; color: #fff; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
+        .container { background: #1a1a1a; width: 100%; max-width: 480px; padding: 25px; border-radius: 20px; border: 1px solid #333; box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .header-box { background: linear-gradient(135deg, #00d2ff, #3a7bd5); color: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; font-weight: bold; font-size: 24px; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* How to Use Box */
+        .how-to-use { background: #111; border: 1px dashed #444; padding: 12px; border-radius: 10px; margin-bottom: 20px; text-align: left; }
+        .how-to-use h4 { margin: 0 0 8px 0; font-size: 14px; color: #00d2ff; text-transform: uppercase; }
+        .how-to-use p { margin: 0; font-size: 11px; color: #aaa; line-height: 1.6; }
+        .step-flow { font-weight: bold; color: #fff; background: #333; padding: 2px 6px; border-radius: 4px; font-size: 10px; }
+
+        input { width: 100%; padding: 15px; border: 1px solid #333; border-radius: 10px; box-sizing: border-box; font-size: 16px; margin-bottom: 12px; outline: none; background: #262626; color: white; transition: 0.3s; }
+        input:focus { border-color: #00d2ff; }
+        
+        /* Buttons Grid */
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+        .main-btn { color: white; border: none; padding: 14px 5px; border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: bold; transition: 0.3s; text-transform: uppercase; }
+        .btn-title { background: #FFC107; color: #000; } 
+        .btn-hashtag { background: #20c997; } 
+        .btn-keyword { background: #0056b3; } 
+        .btn-tags { background: #FF0000; } 
+        .main-btn:hover { opacity: 0.8; transform: translateY(-2px); }
+
+        /* Results Area */
+        #result-container { margin-top: 15px; display: none; flex-direction: column; width: 100%; }
+        .copy-all-btn { background: #ffffff; color: #000; border: none; padding: 12px; border-radius: 10px; margin-bottom: 15px; width: 100%; font-weight: bold; cursor: pointer; font-size: 14px; }
+        
+        #tags-output { display: flex; flex-direction: column; gap: 8px; max-height: 400px; overflow-y: auto; padding-right: 5px; }
+        .tag-row { display: flex; justify-content: space-between; align-items: center; background: #222; border: 1px solid #333; padding: 12px; border-radius: 10px; gap: 10px; }
+        .tag-text { font-size: 13px; color: #eee; flex: 1; line-height: 1.4; }
+        .tag-perc { font-size: 10px; background: #28a745; color: white; padding: 3px 8px; border-radius: 5px; font-weight: bold; }
+        .copy-small { background: #333; border: 1px solid #444; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-size: 11px; color: #fff; }
+
+        /* Loader */
+        .loader { border: 4px solid #333; border-top: 4px solid #00d2ff; border-radius: 50%; width: 35px; height: 35px; animation: spin 1s linear infinite; display: none; margin: 20px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header-box">SomCrico SEO</div>
+        
+        <div class="how-to-use">
+            <h4>How to use:</h4>
+            <p>
+                <span class="step-flow">1. Search Country</span> &rarr; 
+                <span class="step-flow">2. Enter Topic</span> &rarr; 
+                <span class="step-flow">3. Select SEO Type</span>
+            </p>
+        </div>
+
+        <input list="countryList" id="countryInput" placeholder="🔍 Search/Select Country (e.g. India)" onchange="updateCountry()">
+        <datalist id="countryList"></datalist>
+
+        <input type="text" id="topicInput" placeholder="Enter topic (e.g. Cricket Highlights)">
+
+        <div class="btn-grid">
+            <button class="main-btn btn-title" onclick="startProcess('title')">Titles</button>
+            <button class="main-btn btn-hashtag" onclick="startProcess('hashtag')">Hashtags</button>
+            <button class="main-btn btn-keyword" onclick="startProcess('keyword')">Keywords</button>
+            <button class="main-btn btn-tags" onclick="startProcess('tags')">Tags</button>
+        </div>
+
+        <div id="loader" class="loader"></div>
+
+        <div id="result-container">
+            <button class="copy-all-btn" onclick="copyAll()">📋 Copy All Results</button>
+            <div id="tags-output"></div>
+        </div>
+    </div>
+
+<script>
+    // গুরুত্বপূর্ণ: আপনার API Key টি এখানে বসান
+    const MY_API_KEY = "AIzaSyDMvHrMU5Wn39nauXOXtRl91HqX8hh7Nbg"; 
+
+    let selectedCountryCode = "US"; 
+    let finalResult = [];
+    let currentType = '';
+
+    // ২৫০+ দেশের তালিকা
+    const allCountries = {
+        "AF":"Afghanistan","AX":"Aland Islands","AL":"Albania","DZ":"Algeria","AS":"American Samoa","AD":"Andorra","AO":"Angola","AI":"Anguilla","AQ":"Antarctica","AG":"Antigua and Barbuda","AR":"Argentina","AM":"Armenia","AW":"Aruba","AU":"Australia","AT":"Austria","AZ":"Azerbaijan","BS":"Bahamas","BH":"Bahrain","BD":"Bangladesh","BB":"Barbados","BY":"Belarus","BE":"Belgium","BZ":"Belize","BJ":"Benin","BM":"Bermuda","BT":"Bhutan","BO":"Bolivia","BQ":"Bonaire","BA":"Bosnia and Herzegovina","BW":"Botswana","BR":"Brazil","BN":"Brunei","BG":"Bulgaria","BF":"Burkina Faso","BI":"Burundi","KH":"Cambodia","CM":"Cameroon","CA":"Canada","CV":"Cape Verde","KY":"Cayman Islands","CF":"Central African Republic","TD":"Chad","CL":"Chile","CN":"China","CO":"Colombia","KM":"Comoros","CG":"Congo","CR":"Costa Rica","HR":"Croatia","CU":"Cuba","CW":"Curacao","CY":"Cyprus","CZ":"Czech Republic","DK":"Denmark","DJ":"Djibouti","DM":"Dominica","DO":"Dominican Republic","EC":"Ecuador","EG":"Egypt","SV":"El Salvador","GQ":"Equatorial Guinea","ER":"Eritrea","EE":"Estonia","ET":"Ethiopia","FJ":"Fiji","FI":"Finland","FR":"France","GA":"Gabon","GM":"Gambia","GE":"Georgia","DE":"Germany","GH":"Ghana","GR":"Greece","GD":"Grenada","GU":"Guam","GT":"Guatemala","GN":"Guinea","GW":"Guinea-Bissau","GY":"Guyana","HT":"Haiti","HN":"Honduras","HK":"Hong Kong","HU":"Hungary","IS":"Iceland","IN":"India","ID":"Indonesia","IR":"Iran","IQ":"Iraq","IE":"Ireland","IL":"Israel","IT":"Italy","JM":"Jamaica","JP":"Japan","JO":"Jordan","KZ":"Kazakhstan","KE":"Kenya","KI":"Kiribati","KP":"North Korea","KR":"South Korea","KW":"Kuwait","KG":"Kyrgyzstan","LA":"Laos","LV":"Latvia","LB":"Lebanon","LS":"Lesotho","LR":"Liberia","LY":"Libya","LI":"Liechtenstein","LT":"Lithuania","LU":"Luxembourg","MO":"Macao","MG":"Madagascar","MW":"Malawi","MY":"Malaysia","MV":"Maldives","ML":"Mali","MT":"Malta","MH":"Marshall Islands","MQ":"Martinique","MR":"Mauritania","MU":"Mauritius","MX":"Mexico","MD":"Moldova","MC":"Monaco","MN":"Mongolia","ME":"Montenegro","MA":"Morocco","MZ":"Mozambique","MM":"Myanmar","NA":"Namibia","NR":"Nauru","NP":"Nepal","NL":"Netherlands","NZ":"New Zealand","NI":"Nicaragua","NE":"Niger","NG":"Nigeria","NO":"Norway","OM":"Oman","PK":"Pakistan","PW":"Palau","PS":"Palestine","PA":"Panama","PG":"Papua New Guinea","PY":"Paraguay","PE":"Peru","PH":"Philippines","PL":"Poland","PT":"Portugal","PR":"Puerto Rico","QA":"Qatar","RO":"Romania","RU":"Russia","RW":"Rwanda","SA":"Saudi Arabia","SN":"Senegal","RS":"Serbia","SC":"Seychelles","SL":"Sierra Leone","SG":"Singapore","SK":"Slovakia","SI":"Slovenia","SO":"Somalia","ZA":"South Africa","ES":"Spain","LK":"Sri Lanka","SD":"Sudan","SE":"Sweden","CH":"Switzerland","SY":"Syria","TW":"Taiwan","TJ":"Tajikistan","TZ":"Tanzania","TH":"Thailand","TG":"Togo","TO":"Tonga","TT":"Trinidad and Tobago","TN":"Tunisia","TR":"Turkey","TM":"Turkmenistan","UG":"Uganda","UA":"Ukraine","AE":"United Arab Emirates","GB":"United Kingdom","US":"United States","UY":"Uruguay","UZ":"Uzbekistan","VU":"Vanuatu","VE":"Venezuela","VN":"Vietnam","YE":"Yemen","ZM":"Zambia","ZW":"Zimbabwe"
+    };
+
+    // ড্রপডাউন লিস্ট জেনারেট করা
+    const list = document.getElementById('countryList');
+    for (let code in allCountries) {
+        let opt = document.createElement('option');
+        opt.value = `${allCountries[code]} (${code})`;
+        list.appendChild(opt);
+    }
+
+    function updateCountry() {
+        const val = document.getElementById('countryInput').value;
+        const match = val.match(/\(([^)]+)\)/);
+        if (match) selectedCountryCode = match[1];
+    }
+
+    async function startProcess(type) {
+        const query = document.getElementById('topicInput').value.trim();
+        if (!query) return alert("Please enter a topic!");
+        if (MY_API_KEY === "YOUR_API_KEY_HERE") return alert("Add your API Key in the code first!");
+        
+        document.getElementById('loader').style.display = "block";
+        document.getElementById('result-container').style.display = "none";
+        finalResult = [];
+        currentType = type;
+
+        try {
+            // YouTube API Search
+            const url = `https://www.googleapis.com/youtube/v3/search?part=snippet&maxResults=30&q=${encodeURIComponent(query)}&regionCode=${selectedCountryCode}&key=${MY_API_KEY}`;
+            const res = await fetch(url);
+            const data = await res.json();
+            
+            if (data.items) {
+                data.items.forEach(item => {
+                    let text = item.snippet.title;
+                    if (type === 'hashtag') {
+                        text = "#" + text.replace(/[^a-zA-Z0-9]/g, "").substring(0,18);
+                    } else if (type === 'tags' || type === 'keyword') {
+                        text = text.replace(/[|&;$%@"<>()+,]/g, "").substring(0, 50);
+                    }
+                    finalResult.push(text);
+                });
+            }
+            finalResult = [...new Set(finalResult)]; // ডুপ্লিকেট দূর করা
+            displayData();
+        } catch (e) {
+            alert("API Error or Daily Limit Reached.");
+            document.getElementById('loader').style.display = "none";
+        }
+    }
+
+    function displayData() {
+        const output = document.getElementById('tags-output');
+        document.getElementById('loader').style.display = "none";
+        document.getElementById('result-container').style.display = "flex";
+        output.innerHTML = "";
+        
+        if (finalResult.length === 0) {
+            output.innerHTML = "<div style='color:gray; padding:10px; text-align:center;'>No specific results found.</div>";
+            return;
+        }
+
+        finalResult.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'tag-row';
+            div.innerHTML = `
+                <div class="tag-info">
+                    <span class="tag-perc">High</span>
+                    <span class="tag-text">${item}</span>
+                </div>
+                <button class="copy-small" onclick="copySingle('${item.replace(/'/g, "\\'")}')">Copy</button>
+            `;
+            output.appendChild(div);
+        });
+    }
+
+    function copySingle(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            alert("Copied: " + text);
+        });
+    }
+
+    function copyAll() {
+        let separator = currentType === 'hashtag' ? ' ' : (currentType === 'tags' ? ', ' : '\n');
+        navigator.clipboard.writeText(finalResult.join(separator)).then(() => {
+            alert("All results copied successfully!");
+        });
+    }
+</script>
+</body>
+</html>
